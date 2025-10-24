@@ -14,7 +14,6 @@ def get_lyrics():
     
     if not search_query:
         return jsonify({
-            'creator': 'Chamod Nimsara',
             'error': 'Please provide a search query with the "q" parameter'
         }), 400
     
@@ -43,7 +42,6 @@ def get_lyrics():
         
         if not song_result:
             return jsonify({
-                'creator': 'Chamod Nimsara',
                 'error': 'No song found matching your query',
                 'details': response_data
             }), 404
@@ -56,7 +54,6 @@ def get_lyrics():
         
         if not song_url:
             return jsonify({
-                'creator': 'Chamod Nimsara',
                 'error': "Couldn't find lyrics URL for this song",
                 'details': response_data
             }), 404
@@ -96,7 +93,6 @@ def get_lyrics():
         cleaned_lyrics = re.sub(r'^[\s\S]*?(\[Verse 1\])', r'\1', lyrics_text).strip()
         
         return jsonify({
-            'creator': 'Chamod Nimsara',
             'title': song_title,
             'artist': artist_name,
             'link': song_url,
@@ -107,7 +103,6 @@ def get_lyrics():
     except Exception as error:
         print(f'Lyrics fetch error: {str(error)}')
         return jsonify({
-            'creator': 'Chamod Nimsara',
             'error': "Failed to fetch lyrics",
             'details': str(error)
         }), 500
@@ -118,8 +113,8 @@ def home():
     <h1>Genius Lyrics API</h1>
     <p>Use the <code>/api/lyrics?q=SONG_NAME</code> endpoint to search for lyrics</p>
     <p>Example: <a href="/api/lyrics?q=Dynasty MIIA">/api/lyrics?q=Dynasty MIIA</a></p>
-    <p>Created by Chamod Nimsara</p>
     '''
 
 if __name__ == '__main__':
+
     app.run(host='0.0.0.0', port=PORT)
